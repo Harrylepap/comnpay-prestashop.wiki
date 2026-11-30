@@ -29,14 +29,16 @@ En attendant, le module rattrape les paiements en interrogeant lui-même ComNpay
 
 ## Comment essayer le 3-D Secure en homologation ?
 
-En homologation, un paiement strictement inférieur à 30 € ne demande jamais d'authentification. À partir de 30 €, elle dépend de la carte de test :
+En homologation, l'authentification dépend de la carte de test :
 
 | Cas | Carte |
 |---|---|
 | Authentification avec saisie d'un code (le code est `1234`) | `5306889942833340` |
 | Authentification sans saisie | `5512459816707530` |
 
-Ces cartes viennent de la [documentation de ComNpay](https://docs.comnpay.com/api.html), qui fait foi.
+Ces cartes viennent de la [documentation de ComNpay](https://docs.comnpay.com/api.html), qui fait foi. Elle indique qu'un paiement inférieur à 30 € n'est pas authentifié ; à l'essai, la carte à saisie de code a pourtant demandé l'authentification pour 19,12 €.
+
+ComNpay refuse deux paiements trop rapprochés avec la même carte (« Délai entre transactions porteur trop court », code 313). Laissez passer une minute entre deux essais.
 
 ## ComNpay refuse un remboursement avec « Solde journalier insuffisant »
 
