@@ -18,6 +18,26 @@ Ouvrez **Paiement → Transactions ComNpay**, retrouvez la transaction et clique
 
 Pour que cela se fasse sans vous, mettez en place la [tâche planifiée](Rattrapage-et-tache-planifiee).
 
+## Les notifications de ComNpay n'arrivent pas
+
+Ouvrez **Paramétrage → Mes URLs** dans votre espace marchand ComNpay et regardez l'historique des appels d'IPN.
+
+- **Code `403 (Forbidden)`** : le domaine de votre boutique n'est pas déclaré. Ajoutez-le dans « Autoriser un domaine pour IPN », comme indiqué à l'[installation](Installation).
+- **Aucune ligne, ou un autre code d'erreur** : votre boutique est injoignable depuis Internet, ou un pare-feu bloque l'appel.
+
+En attendant, le module rattrape les paiements en interrogeant lui-même ComNpay : voir [Rattrapage et tâche planifiée](Rattrapage-et-tache-planifiee).
+
+## Comment essayer le 3-D Secure en homologation ?
+
+En homologation, un paiement strictement inférieur à 30 € ne demande jamais d'authentification. À partir de 30 €, elle dépend de la carte de test :
+
+| Cas | Carte |
+|---|---|
+| Authentification avec saisie d'un code (le code est `1234`) | `5306889942833340` |
+| Authentification sans saisie | `5512459816707530` |
+
+Ces cartes viennent de la [documentation de ComNpay](https://docs.comnpay.com/api.html), qui fait foi.
+
 ## ComNpay refuse un remboursement avec « Solde journalier insuffisant »
 
 Votre TPE doit avoir encaissé dans la journée de quoi couvrir le remboursement. Réessayez après un encaissement. Voir [Remboursement](Remboursement).
