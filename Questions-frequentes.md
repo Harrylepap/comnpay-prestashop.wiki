@@ -50,6 +50,21 @@ Deux causes fréquentes : un panier inférieur à 50 €, ou une carte qui expir
 
 Ce n'est pas bloquant. La notification n'arrivera pas, mais le module vérifie le paiement auprès de ComNpay au retour du client et crée la commande.
 
+Pour recevoir quand même les notifications sur votre poste, ouvrez la boutique par un tunnel Cloudflare jetable. Il ne demande ni compte ni nom de domaine.
+
+1. Installez [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/).
+2. Lancez le tunnel vers votre boutique, en adaptant le port :
+   ```
+   cloudflared tunnel --url http://localhost:8080
+   ```
+   La commande affiche une adresse de la forme `https://quelques-mots-au-hasard.trycloudflare.com`.
+3. Faites de cette adresse celle de la boutique : dans **Paramètres de la boutique → Trafic et SEO**, saisissez le domaine du tunnel dans « Domaine de la boutique » et « Domaine SSL », puis activez le SSL dans **Paramètres de la boutique → Paramètres généraux**. Naviguez ensuite sur la boutique par cette adresse.
+4. Autorisez ce domaine chez ComNpay : **Paramétrage → Mes URLs → Autoriser un domaine pour IPN**, sans `https://`. Voir [Installation](Installation).
+
+Le module annonce à ComNpay l'adresse de la boutique : c'est pourquoi l'étape 3 est nécessaire. Sans elle, il annoncerait `localhost`, que ComNpay refuse.
+
+L'adresse change à chaque démarrage du tunnel. Il faut alors reprendre les étapes 3 et 4, et supprimer l'ancien domaine chez ComNpay. Tant que le tunnel tourne, votre boutique locale est joignable depuis Internet : arrêtez-le à la fin de vos essais, et remettez `localhost` comme domaine de la boutique.
+
 ## La clé secrète est-elle protégée ?
 
 Elle est enregistrée dans la configuration de PrestaShop. Elle n'est jamais renvoyée au navigateur ni écrite dans les journaux, et un champ laissé vide conserve la clé déjà enregistrée.
