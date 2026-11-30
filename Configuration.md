@@ -63,6 +63,8 @@ Un champ clé secrète laissé vide conserve la clé déjà enregistrée. La cl�
 
 Le réglage « Simuler la notification (IPN) » sert aux développeurs, en homologation uniquement. Ne l'activez jamais sur une boutique ouverte au public : un client pourrait obtenir une commande sans payer. Il se désactive de lui-même quand vous passez en production.
 
+Le réglage « Adresse publique de notification (IPN) » sert lui aussi aux développeurs, en homologation uniquement. Il fait annoncer à ComNpay une autre adresse que celle de la boutique, quand celle-ci n'est pas joignable depuis Internet : voir [Ma boutique est en local](Questions-frequentes#ma-boutique-est-en-local-comnpay-ne-peut-pas-la-joindre). Il est ignoré en production. Disponible à partir de la version 0.7.4.
+
 ### Journalisation
 
 Niveau minimal des messages conservés et durée de conservation en jours (0 = conservation illimitée).

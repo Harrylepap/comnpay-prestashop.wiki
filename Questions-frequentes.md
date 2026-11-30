@@ -50,20 +50,24 @@ Deux causes fréquentes : un panier inférieur à 50 €, ou une carte qui expir
 
 Ce n'est pas bloquant. La notification n'arrivera pas, mais le module vérifie le paiement auprès de ComNpay au retour du client et crée la commande.
 
-Pour recevoir quand même les notifications sur votre poste, ouvrez la boutique par un tunnel Cloudflare jetable. Il ne demande ni compte ni nom de domaine.
+Pour recevoir quand même les notifications sur votre poste, ouvrez la boutique par un tunnel Cloudflare jetable. Il ne demande ni compte ni nom de domaine. Il faut la version 0.7.4 du module, ou une version plus récente.
 
-1. Installez [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/).
-2. Lancez le tunnel vers votre boutique, en adaptant le port :
-   ```
-   cloudflared tunnel --url http://localhost:8080
-   ```
-   La commande affiche une adresse de la forme `https://quelques-mots-au-hasard.trycloudflare.com`.
-3. Faites de cette adresse celle de la boutique : dans **Paramètres de la boutique → Trafic et SEO**, saisissez le domaine du tunnel dans « Domaine de la boutique » et « Domaine SSL », puis activez le SSL dans **Paramètres de la boutique → Paramètres généraux**. Naviguez ensuite sur la boutique par cette adresse.
-4. Autorisez ce domaine chez ComNpay : **Paramétrage → Mes URLs → Autoriser un domaine pour IPN**, sans `https://`. Voir [Installation](Installation).
+1. Lancez un tunnel vers votre boutique et relevez son adresse, de la forme `https://quelques-mots-au-hasard.trycloudflare.com`.
+2. Dans la configuration du module, section **Homologation**, saisissez cette adresse dans « Adresse publique de notification (IPN) ».
+3. Autorisez ce domaine chez ComNpay : **Paramétrage → Mes URLs → Autoriser un domaine pour IPN**, sans `https://`. Voir [Installation](Installation).
 
-Le module annonce à ComNpay l'adresse de la boutique : c'est pourquoi l'étape 3 est nécessaire. Sans elle, il annoncerait `localhost`, que ComNpay refuse.
+Le module annonce alors cette adresse à ComNpay à la place de `localhost`. Votre boutique garde son domaine habituel.
 
-L'adresse change à chaque démarrage du tunnel. Il faut alors reprendre les étapes 3 et 4, et supprimer l'ancien domaine chez ComNpay. Tant que le tunnel tourne, votre boutique locale est joignable depuis Internet : arrêtez-le à la fin de vos essais, et remettez `localhost` comme domaine de la boutique.
+Pour l'étape 1, le plus simple est l'environnement Docker de la branche [`outillage`](https://github.com/Harrylepap/comnpay-prestashop/tree/outillage), qui fournit le tunnel tout prêt :
+
+```
+docker compose --profile tunnel up -d
+docker compose logs tunnel | grep trycloudflare.com
+```
+
+Avec votre propre installation, sachez que PrestaShop redirige toute requête arrivée sous un autre domaine que le sien. Un tunnel lancé seul (`cloudflared tunnel --url http://localhost:8080`) ne suffit donc pas : il doit passer par un relais qui présente à PrestaShop le domaine de la boutique dans l'en-tête `Host`. Le fichier `docker-compose.yml` de la branche `outillage` en donne un exemple.
+
+L'adresse change à chaque démarrage du tunnel : reprenez alors les étapes 2 et 3, et supprimez l'ancien domaine chez ComNpay. Tant que le tunnel tourne, votre boutique locale est joignable depuis Internet : arrêtez-le à la fin de vos essais et videz le réglage.
 
 ## La clé secrète est-elle protégée ?
 
