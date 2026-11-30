@@ -20,7 +20,7 @@ La carte du client est autorisée à la commande, mais pas débitée. La command
 
 Vous agissez ensuite depuis l'encart **ComNpay** de la fiche commande :
 
-- **Encaisser** tout ou partie du montant autorisé : la commande passe à l'état payé ;
+- **Encaisser** tout ou partie du montant autorisé : la commande passe à l'état payé. Après un encaissement partiel, le paiement enregistré sur la commande est le montant réellement encaissé, et PrestaShop signale l'écart avec le total de la commande (à partir de la version 0.7.5) ;
 - **Annuler la pré-autorisation** : le client n'est pas débité, la commande est annulée.
 
 ## Paiement en 3 fois

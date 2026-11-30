@@ -8,17 +8,16 @@
 
 > **N'utilisez pas le bouton « Code → Download ZIP » de GitHub.** Son archive porte le nom de la branche, et PrestaShop refuse un module dont le dossier ne s'appelle pas `comnpay`. Le bon fichier est toujours `comnpay.zip`, joint à chaque version.
 
-## Déclarer votre boutique chez ComNpay
+## Vérifier que ComNpay joint votre boutique
 
-Cette étape est indispensable. ComNpay n'envoie ses notifications de paiement qu'aux domaines que vous avez déclarés. Sans elle, aucune notification n'arrive à votre boutique.
+À chaque paiement, ComNpay prévient votre boutique par une notification. Votre boutique doit donc être joignable depuis Internet, en HTTPS.
 
-1. Connectez-vous à votre espace marchand ComNpay.
-2. Ouvrez **Paramétrage → Mes URLs**.
-3. Dans **Autoriser un domaine pour IPN**, saisissez le domaine de votre boutique, sans `https://` (par exemple `www.maboutique.fr`), puis cliquez sur **Ajouter le domaine**.
+Pour le vérifier, connectez-vous à votre espace marchand ComNpay et ouvrez **Paramétrage → Mes URLs**. L'**historique des appels d'IPN** y donne le code de réponse de chaque notification :
 
-La déclaration se fait séparément en homologation et en production : chaque environnement a son propre espace marchand.
+- `200 (OK)` : votre boutique l'a bien reçue ;
+- `403 (Forbidden)` : ComNpay a refusé d'appeler l'adresse. C'est le cas d'une boutique installée sur un poste local (`localhost`).
 
-Le même écran affiche l'**historique des appels d'IPN**, avec le code de réponse de chaque notification. Un code `200 (OK)` signifie que votre boutique l'a bien reçue.
+Le même écran permet d'« Autoriser un domaine pour IPN ». Lors de nos essais en homologation, les notifications sont arrivées sur un domaine public qui n'y était pas déclaré : cette déclaration ne semble donc pas nécessaire. Si vos notifications restent en `403` alors que votre boutique est publique, déclarez-y son domaine et interrogez le support de ComNpay.
 
 ## Ce que l'installation ajoute
 

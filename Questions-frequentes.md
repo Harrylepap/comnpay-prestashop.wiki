@@ -22,7 +22,7 @@ Pour que cela se fasse sans vous, mettez en place la [tâche planifiée](Rattrap
 
 Ouvrez **Paramétrage → Mes URLs** dans votre espace marchand ComNpay et regardez l'historique des appels d'IPN.
 
-- **Code `403 (Forbidden)`** : le domaine de votre boutique n'est pas déclaré. Ajoutez-le dans « Autoriser un domaine pour IPN », comme indiqué à l'[installation](Installation).
+- **Code `403 (Forbidden)`** : ComNpay a refusé d'appeler l'adresse. C'est le cas d'une boutique en local (`localhost`) : voir la question suivante sur les boutiques locales. Si votre boutique est publique, déclarez son domaine dans « Autoriser un domaine pour IPN » et interrogez le support de ComNpay.
 - **Aucune ligne, ou un autre code d'erreur** : votre boutique est injoignable depuis Internet, ou un pare-feu bloque l'appel.
 
 En attendant, le module rattrape les paiements en interrogeant lui-même ComNpay : voir [Rattrapage et tâche planifiée](Rattrapage-et-tache-planifiee).
@@ -56,7 +56,7 @@ Pour recevoir quand même les notifications sur votre poste, ouvrez la boutique 
 
 1. Lancez un tunnel vers votre boutique et relevez son adresse, de la forme `https://quelques-mots-au-hasard.trycloudflare.com`.
 2. Dans la configuration du module, section **Homologation**, saisissez cette adresse dans « Adresse publique de notification (IPN) ».
-3. Autorisez ce domaine chez ComNpay : **Paramétrage → Mes URLs → Autoriser un domaine pour IPN**, sans `https://`. Voir [Installation](Installation).
+3. Faites un paiement, puis contrôlez dans l'espace marchand ComNpay, **Paramétrage → Mes URLs**, que la notification est en `200 (OK)`. Voir [Installation](Installation).
 
 Le module annonce alors cette adresse à ComNpay à la place de `localhost`. Votre boutique garde son domaine habituel.
 
@@ -69,7 +69,7 @@ docker compose logs tunnel | grep trycloudflare.com
 
 Avec votre propre installation, sachez que PrestaShop redirige toute requête arrivée sous un autre domaine que le sien. Un tunnel lancé seul (`cloudflared tunnel --url http://localhost:8080`) ne suffit donc pas : il doit passer par un relais qui présente à PrestaShop le domaine de la boutique dans l'en-tête `Host`. Le fichier `docker-compose.yml` de la branche `outillage` en donne un exemple.
 
-L'adresse change à chaque démarrage du tunnel : reprenez alors les étapes 2 et 3, et supprimez l'ancien domaine chez ComNpay. Tant que le tunnel tourne, votre boutique locale est joignable depuis Internet : arrêtez-le à la fin de vos essais et videz le réglage.
+L'adresse change à chaque démarrage du tunnel : reprenez alors l'étape 2. Tant que le tunnel tourne, votre boutique locale est joignable depuis Internet : arrêtez-le à la fin de vos essais et videz le réglage.
 
 ## La clé secrète est-elle protégée ?
 
