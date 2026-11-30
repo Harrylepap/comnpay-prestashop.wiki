@@ -47,6 +47,7 @@ Voir [Remboursement](Remboursement).
 | État de la commande intégralement remboursée | appliqué quand tout le montant payé est remboursé |
 | Rembourser via ComNpay lors d'un remboursement PrestaShop | recrédite le client quand vous créez un avoir |
 | Profils autorisés à rembourser et à encaisser | aucune sélection = tous les profils ayant accès aux transactions |
+| Alerter pour une pré-autorisation non encaissée après | nombre de jours avant l'alerte par e-mail ; 0 = aucune alerte (à partir de la version 0.7.5) |
 | Plafond par remboursement | 0 = pas de plafond |
 
 Le SuperAdmin n'est ni filtré ni plafonné.

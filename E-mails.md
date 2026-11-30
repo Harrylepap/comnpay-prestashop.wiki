@@ -14,6 +14,7 @@ Elles partent à l'adresse e-mail de la boutique, ou à l'« Adresse des alertes
 | Paiement d'un montant inattendu | ComNpay a encaissé un autre montant que celui de la commande | vérifiez dans le back-office ComNpay et traitez à la main |
 | Paiement accepté mais commande non créée | PrestaShop n'a pas pu créer la commande | le module réessaie ; si le problème persiste, créez la commande à la main |
 | Remboursement à vérifier | ComNpay n'a pas répondu clairement | vérifiez chez ComNpay, puis indiquez le résultat sur la fiche commande |
+| Pré-autorisation en attente d'encaissement | une commande est autorisée depuis plus de jours que le délai réglé, sans encaissement ni annulation | encaissez-la ou annulez-la avant que l'autorisation n'expire |
 | Avoir créé mais client non remboursé | un avoir PrestaShop n'a pas pu être remboursé par ComNpay | remboursez depuis l'encart ComNpay |
 
 Un paiement simplement abandonné par le client ne déclenche pas d'alerte : c'est le cas courant, pas un incident.

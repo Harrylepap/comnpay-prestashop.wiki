@@ -23,6 +23,14 @@ Vous agissez ensuite depuis l'encart **ComNpay** de la fiche commande :
 - **Encaisser** tout ou partie du montant autorisé : la commande passe à l'état payé. Après un encaissement partiel, le paiement enregistré sur la commande est le montant réellement encaissé, et PrestaShop signale l'écart avec le total de la commande (à partir de la version 0.7.5) ;
 - **Annuler la pré-autorisation** : le client n'est pas débité, la commande est annulée.
 
+Les trois points suivants valent à partir de la version 0.7.5.
+
+- **Chaque action demande une confirmation**, dans une fenêtre qui rappelle le client, la commande et le montant. Elle est irréversible.
+- **Le reliquat est perdu.** Si vous encaissez une partie du montant, le reste est libéré : il ne pourra plus être encaissé.
+- **Une pré-autorisation expire.** Au bout de quelques jours, la carte ne peut plus être débitée. Le module vous envoie une alerte par e-mail pour chaque commande restée en attente au-delà du délai réglé (5 jours par défaut). Demandez la durée exacte de validité à ComNpay.
+
+Si vous encaissez ou annulez depuis l'espace marchand ComNpay plutôt que depuis PrestaShop, la [tâche planifiée](Rattrapage-et-tache-planifiee) met la commande à jour dans l'heure. Le lien **Vérifier** de **Paiement → Transactions ComNpay** le fait tout de suite.
+
 ## Paiement en 3 fois
 
 Activez « Proposer le paiement en 3 fois ». Ce mode doit aussi être ouvert sur votre contrat ComNpay.
