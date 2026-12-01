@@ -34,6 +34,7 @@ Vos clients paient sur la page sécurisée de ComNpay ; vous suivez, encaissez e
 
 - PrestaShop 8 ou 9 (PrestaShop 9 à partir de la version 0.7.6 du module). PrestaShop 1.7 n'est pas pris en charge.
 - PHP 8.1 à 8.4.
+- Une boutique qui vend en **euros** : ComNpay n'encaisse dans aucune autre devise.
 - Un contrat ComNpay : un numéro de TPE et sa clé secrète. Pour vos essais, un compte d'homologation se crée sur [homologation.comnpay.com](https://homologation.comnpay.com/inscription.html).
 
 ## Licence

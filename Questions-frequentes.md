@@ -5,7 +5,7 @@
 Vérifiez dans l'ordre :
 
 1. Le numéro de TPE et la clé secrète de l'**environnement actif** sont renseignés. Un bandeau le signale en haut de la page de configuration.
-2. La devise du panier est autorisée pour le module (**Paiement → Préférences**).
+2. Le panier est en **euros**. ComNpay n'encaisse dans aucune autre devise : pour un panier en dollars ou en livres, le moyen de paiement n'est pas proposé. L'euro doit aussi être autorisé pour le module (**Paiement → Préférences**).
 3. Le pays et le groupe du client sont autorisés pour le module, au même endroit.
 
 ## Le paiement en 3 fois n'apparaît pas
@@ -75,14 +75,21 @@ L'adresse change à chaque démarrage du tunnel : reprenez alors l'étape 2. Tan
 
 Elle est enregistrée dans la configuration de PrestaShop. Elle n'est jamais renvoyée au navigateur ni écrite dans les journaux, et un champ laissé vide conserve la clé déjà enregistrée.
 
+## Le module fonctionne-t-il en multiboutique ?
+
+Oui, à partir de la version 0.7.7. Chaque boutique peut avoir son propre numéro de TPE et sa propre clé : sélectionnez la boutique en haut du back-office avant d'ouvrir la configuration du module. Une boutique sans réglage propre reprend ceux saisis pour « toutes les boutiques ».
+
+Les écrans Tableau de bord, Transactions et Journaux montrent les paiements de toutes les boutiques.
+
 ## Ce que le module ne fait pas
 
 - Paiement en un clic (carte enregistrée).
 - Abonnement.
+- Paiement dans une autre devise que l'euro.
 
 ## Ce qui n'a jamais été essayé
 
-Multiboutique et plusieurs devises.
+Un groupe de boutiques qui partage ses commandes, et le tunnel de commande d'une seconde boutique dans un navigateur.
 
 ## Je veux modifier le module
 
