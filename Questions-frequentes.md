@@ -82,7 +82,7 @@ Elle est enregistrée dans la configuration de PrestaShop. Elle n'est jamais ren
 
 ## Ce qui n'a jamais été essayé
 
-Multiboutique, plusieurs devises, PrestaShop 9.
+Multiboutique et plusieurs devises.
 
 ## Je veux modifier le module
 

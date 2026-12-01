@@ -1,6 +1,6 @@
 # ComNpay pour PrestaShop
 
-Module de paiement par carte bancaire [ComNpay](https://www.comnpay.com) (Afone Paiement) pour PrestaShop 8.
+Module de paiement par carte bancaire [ComNpay](https://www.comnpay.com) (Afone Paiement) pour PrestaShop 8 et 9.
 
 Vos clients paient sur la page sécurisée de ComNpay ; vous suivez, encaissez et remboursez depuis votre back-office PrestaShop.
 
@@ -32,6 +32,10 @@ Vos clients paient sur la page sécurisée de ComNpay ; vous suivez, encaissez e
 
 ## Prérequis
 
-- PrestaShop 8.0 ou supérieur.
-- PHP 8.1 ou supérieur.
+- PrestaShop 8 ou 9 (PrestaShop 9 à partir de la version 0.7.6 du module). PrestaShop 1.7 n'est pas pris en charge.
+- PHP 8.1 à 8.4.
 - Un contrat ComNpay : un numéro de TPE et sa clé secrète. Pour vos essais, un compte d'homologation se crée sur [homologation.comnpay.com](https://homologation.comnpay.com/inscription.html).
+
+## Licence
+
+Module libre et gratuit, publié sous [Academic Free License 3.0](https://github.com/Harrylepap/comnpay-prestashop/blob/main/LICENSE), sans garantie. C'est un projet bénévole et indépendant, maintenu par Bako Harry Rakotondratompo. ComNpay est une marque d'Afone Paiement.
